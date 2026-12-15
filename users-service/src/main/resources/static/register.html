@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth-box card">
+    <h1>Регистрация</h1>
+    <form id="register-form">
+        <label for="displayName">Имя</label>
+        <input id="displayName" required>
+        <label for="login">Логин</label>
+        <input id="login" required minlength="3">
+        <label for="password">Пароль</label>
+        <input id="password" type="password" required minlength="6">
+        <button type="submit">Зарегистрироваться</button>
+        <p class="error" id="error"></p>
+    </form>
+    <p><a href="/login.html">Уже есть аккаунт</a></p>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/register.js"></script>
+</body>
+</html>

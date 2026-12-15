@@ -1,0 +1,41 @@
+services:
+  users-db:
+    image: postgres:16-alpine
+    container_name: finance-users-db
+    environment:
+      POSTGRES_DB: users_db
+      POSTGRES_USER: finance
+      POSTGRES_PASSWORD: finance
+    ports:
+      - "5432:5432"
+    volumes:
+      - users-db-data:/var/lib/postgresql/data
+
+  operations-db:
+    image: postgres:16-alpine
+    container_name: finance-operations-db
+    environment:
+      POSTGRES_DB: operations_db
+      POSTGRES_USER: finance
+      POSTGRES_PASSWORD: finance
+    ports:
+      - "5433:5432"
+    volumes:
+      - operations-db-data:/var/lib/postgresql/data
+
+  analytics-db:
+    image: postgres:16-alpine
+    container_name: finance-analytics-db
+    environment:
+      POSTGRES_DB: analytics_db
+      POSTGRES_USER: finance
+      POSTGRES_PASSWORD: finance
+    ports:
+      - "5434:5432"
+    volumes:
+      - analytics-db-data:/var/lib/postgresql/data
+
+volumes:
+  users-db-data:
+  operations-db-data:
+  analytics-db-data:
