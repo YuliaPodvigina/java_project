@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Финансы</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<script src="/js/app.js"></script>
+<script>
+    api("/api/auth/me").then(function (response) {
+        window.location.href = response.ok ? "/operations.html" : "/login.html";
+    });
+</script>
+</body>
+</html>

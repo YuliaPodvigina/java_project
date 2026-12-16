@@ -12,9 +12,23 @@ async function readJson(response) {
     return JSON.parse(text);
 }
 
+async function requireAuth() {
+    const response = await api("/api/auth/me");
+    if (!response.ok) {
+        window.location.href = "/login.html";
+        return null;
+    }
+    return readJson(response);
+}
+
 function showError(id, message) {
     const node = document.getElementById(id);
     if (node) {
         node.textContent = message || "";
     }
+}
+
+async function logout() {
+    await api("/api/auth/logout", {method: "POST"});
+    window.location.href = "/login.html";
 }
