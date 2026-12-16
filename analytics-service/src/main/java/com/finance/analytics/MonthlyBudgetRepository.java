@@ -1,0 +1,9 @@
+package com.finance.analytics;
+
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface MonthlyBudgetRepository extends JpaRepository<MonthlyBudget, Long> {
+
+    Optional<MonthlyBudget> findByUserIdAndYearAndMonth(Long userId, int year, int month);
+}

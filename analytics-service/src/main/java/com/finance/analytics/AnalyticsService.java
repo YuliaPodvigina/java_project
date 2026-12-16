@@ -12,9 +12,11 @@ import org.springframework.stereotype.Service;
 public class AnalyticsService {
 
     private final OperationsClient operationsClient;
+    private final MonthlyBudgetRepository budgetRepository;
 
-    public AnalyticsService(OperationsClient operationsClient) {
+    public AnalyticsService(OperationsClient operationsClient, MonthlyBudgetRepository budgetRepository) {
         this.operationsClient = operationsClient;
+        this.budgetRepository = budgetRepository;
     }
 
     public StatsDto stats(Long userId, LocalDate from, LocalDate to) {
@@ -64,5 +66,38 @@ public class AnalyticsService {
     public BalanceDto balance(Long userId, LocalDate from, LocalDate to) {
         StatsDto stats = stats(userId, from, to);
         return new BalanceDto(stats.from(), stats.to(), stats.balance());
+    }
+
+    public BudgetDto getBudget(Long userId, int year, int month) {
+        MonthlyBudget budget = budgetRepository.findByUserIdAndYearAndMonth(userId, year, month)
+                .orElse(null);
+        if (budget == null) {
+            return new BudgetDto(year, month, null);
+        }
+        return new BudgetDto(budget.getYear(), budget.getMonth(), budget.getAmount());
+    }
+
+    public BudgetDto saveBudget(Long userId, BudgetRequest request) {
+        MonthlyBudget budget = budgetRepository
+                .findByUserIdAndYearAndMonth(userId, request.year(), request.month())
+                .orElseGet(MonthlyBudget::new);
+        budget.setUserId(userId);
+        budget.setYear(request.year());
+        budget.setMonth(request.month());
+        budget.setAmount(request.amount());
+        budgetRepository.save(budget);
+        return new BudgetDto(budget.getYear(), budget.getMonth(), budget.getAmount());
+    }
+
+    public RemainingBudgetDto remaining(Long userId, int year, int month) {
+        LocalDate from = LocalDate.of(year, month, 1);
+        LocalDate to = from.withDayOfMonth(from.lengthOfMonth());
+        StatsDto stats = stats(userId, from, to);
+        BudgetDto budget = getBudget(userId, year, month);
+        BigDecimal remaining = null;
+        if (budget.amount() != null) {
+            remaining = budget.amount().subtract(stats.expenseTotal());
+        }
+        return new RemainingBudgetDto(year, month, budget.amount(), stats.expenseTotal(), remaining);
     }
 }
