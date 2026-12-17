@@ -1,3 +1,13 @@
+function currentMonthRange() {
+    const now = new Date();
+    const from = new Date(now.getFullYear(), now.getMonth(), 1);
+    const to = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    document.getElementById("from").valueAsDate = from;
+    document.getElementById("to").valueAsDate = to;
+    document.getElementById("year").value = now.getFullYear();
+    document.getElementById("month").value = now.getMonth() + 1;
+}
+
 async function loadStats() {
     showError("stats-error", "");
     const from = document.getElementById("from").value;
@@ -11,20 +21,21 @@ async function loadStats() {
     }
     const response = await api("/api/stats?" + params.toString());
     if (!response.ok) {
-        showError("stats-error", "Ошибка загрузки статистики");
+        showError("stats-error", "Не удалось загрузить статистику. Проверьте, что operations-service и analytics-service запущены.");
         return;
     }
     const stats = await readJson(response);
     document.getElementById("stats").innerHTML =
-        '<div class="stat">Доходы<b>' + stats.incomeTotal + "</b></div>" +
-        '<div class="stat">Расходы<b>' + stats.expenseTotal + "</b></div>" +
-        '<div class="stat">Баланс<b>' + stats.balance + "</b></div>";
+        '<div class="stat">Доходы<b class="income">' + money(stats.incomeTotal) + "</b></div>" +
+        '<div class="stat">Расходы<b class="expense">' + money(stats.expenseTotal) + "</b></div>" +
+        "<div class=\"stat\">Баланс<b>" + money(stats.balance) + "</b></div>" +
+        "<div class=\"stat\">Операций<b>" + stats.operationCount + "</b></div>";
     const tbody = document.getElementById("category-stats");
     tbody.innerHTML = "";
     for (let i = 0; i < stats.byCategory.length; i++) {
         const row = stats.byCategory[i];
         const tr = document.createElement("tr");
-        tr.innerHTML = "<td>" + row.categoryName + "</td><td>" + row.expenseTotal + "</td>";
+        tr.innerHTML = "<td>" + row.categoryName + "</td><td class=\"expense\">" + money(row.expenseTotal) + "</td>";
         tbody.appendChild(tr);
     }
 }
@@ -37,11 +48,10 @@ async function loadRemaining() {
         return;
     }
     const data = await readJson(response);
-    const remaining = data.remaining === null || data.remaining === undefined ? "—" : data.remaining;
     document.getElementById("budget-stats").innerHTML =
-        '<div class="stat">Бюджет<b>' + data.budget + "</b></div>" +
-        '<div class="stat">Потрачено<b>' + data.expenses + "</b></div>" +
-        '<div class="stat">Остаток<b>' + remaining + "</b></div>";
+        "<div class=\"stat\">Бюджет<b>" + money(data.budget) + "</b></div>" +
+        '<div class="stat">Потрачено<b class="expense">' + money(data.expenses) + "</b></div>" +
+        "<div class=\"stat\">Остаток<b>" + money(data.remaining) + "</b></div>";
 }
 
 document.getElementById("stats-button").addEventListener("click", loadStats);
@@ -66,7 +76,24 @@ document.getElementById("budget-button").addEventListener("click", async functio
 });
 
 async function start() {
+    const user = await requireAuth();
+    if (!user) {
+        return;
+    }
+    renderNav("analytics.html");
+    currentMonthRange();
     await loadStats();
+    const budgetResponse = await api(
+        "/api/budgets?year=" + document.getElementById("year").value +
+        "&month=" + document.getElementById("month").value
+    );
+    if (budgetResponse.ok) {
+        const budget = await readJson(budgetResponse);
+        if (budget.amount !== null) {
+            document.getElementById("amount").value = budget.amount;
+        }
+    }
+    await loadRemaining();
 }
 
 start();
