@@ -60,4 +60,13 @@ document.getElementById("category-form").addEventListener("submit", async functi
 
 document.getElementById("reset-button").addEventListener("click", resetForm);
 
-loadCategories();
+async function start() {
+    const user = await requireAuth();
+    if (!user) {
+        return;
+    }
+    renderNav("categories.html");
+    await loadCategories();
+}
+
+start();

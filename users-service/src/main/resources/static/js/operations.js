@@ -2,7 +2,7 @@ let categories = [];
 
 function fillCategorySelect(selectId, includeAll) {
     const select = document.getElementById(selectId);
-    let html = includeAll ? '<option value="">Все</option>' : '<option value="">Не выбрана</option>';
+    let html = includeAll ? '<option value="">Все</option>' : '<option value="">Без категории</option>';
     for (let i = 0; i < categories.length; i++) {
         html += '<option value="' + categories[i].id + '">' + categories[i].name + "</option>";
     }
@@ -45,13 +45,14 @@ async function loadOperations() {
     tbody.innerHTML = "";
     for (let i = 0; i < rows.length; i++) {
         const item = rows[i];
+        const typeClass = item.type === "INCOME" ? "income" : "expense";
         const typeLabel = item.type === "INCOME" ? "Доход" : "Расход";
         const tr = document.createElement("tr");
         tr.innerHTML =
             "<td>" + item.date + "</td>" +
-            "<td>" + typeLabel + "</td>" +
-            "<td>" + item.amount + "</td>" +
-            "<td>" + (item.categoryName || "") + "</td>" +
+            '<td class="' + typeClass + '">' + typeLabel + "</td>" +
+            '<td class="' + typeClass + '">' + money(item.amount) + "</td>" +
+            "<td>" + (item.categoryName || "—") + "</td>" +
             "<td>" + (item.comment || "") + "</td>" +
             '<td><button type="button" class="secondary edit-btn">Изменить</button> ' +
             '<button type="button" class="danger delete-btn">Удалить</button></td>';
@@ -79,6 +80,7 @@ function resetForm() {
     document.getElementById("form-title").textContent = "Новая операция";
     document.getElementById("operation-form").reset();
     document.getElementById("operation-id").value = "";
+    document.getElementById("date").valueAsDate = new Date();
 }
 
 async function deleteOperation(id) {
@@ -98,11 +100,9 @@ document.getElementById("operation-form").addEventListener("submit", async funct
         amount: document.getElementById("amount").value,
         date: document.getElementById("date").value,
         type: document.getElementById("type").value,
-        comment: document.getElementById("comment").value
+        comment: document.getElementById("comment").value,
+        categoryId: categoryId ? Number(categoryId) : null
     };
-    if (categoryId) {
-        body.categoryId = Number(categoryId);
-    }
     const response = await api(id ? "/api/operations/" + id : "/api/operations", {
         method: id ? "PUT" : "POST",
         body: JSON.stringify(body)
@@ -120,6 +120,11 @@ document.getElementById("reset-button").addEventListener("click", resetForm);
 document.getElementById("filter-button").addEventListener("click", loadOperations);
 
 async function start() {
+    const user = await requireAuth();
+    if (!user) {
+        return;
+    }
+    renderNav("operations.html");
     resetForm();
     await loadCategories();
     await loadOperations();
