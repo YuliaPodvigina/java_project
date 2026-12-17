@@ -10,7 +10,7 @@ document.getElementById("register-form").addEventListener("submit", async functi
         })
     });
     if (response.ok) {
-        window.location.href = "/";
+        window.location.href = "/operations.html";
         return;
     }
     const body = await readJson(response);

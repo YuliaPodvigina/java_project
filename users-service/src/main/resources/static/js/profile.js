@@ -3,6 +3,7 @@ async function start() {
     if (!user) {
         return;
     }
+    renderNav("profile.html");
     document.getElementById("login").value = user.login;
     document.getElementById("displayName").value = user.displayName;
 }

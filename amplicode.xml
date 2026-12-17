@@ -12,6 +12,11 @@
           <package value="com.finance.users" />
         </packages>
       </persistence-unit>
+      <persistence-unit moduleName="operations-service" name="Default">
+        <packages>
+          <package value="com.finance.operations" />
+        </packages>
+      </persistence-unit>
     </persistence-units>
   </component>
 </project>

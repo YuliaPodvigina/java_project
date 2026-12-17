@@ -9,7 +9,7 @@ document.getElementById("login-form").addEventListener("submit", async function 
         })
     });
     if (response.ok) {
-        window.location.href = "/";
+        window.location.href = "/operations.html";
         return;
     }
     const body = await readJson(response);

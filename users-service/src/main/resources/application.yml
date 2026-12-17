@@ -14,3 +14,11 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+
+operations:
+  service:
+    url: http://localhost:8081
+
+analytics:
+  service:
+    url: http://localhost:8082

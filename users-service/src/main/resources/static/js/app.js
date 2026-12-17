@@ -21,6 +21,13 @@ async function requireAuth() {
     return readJson(response);
 }
 
+function money(value) {
+    if (value === null || value === undefined) {
+        return "—";
+    }
+    return new Intl.NumberFormat("ru-RU", {style: "currency", currency: "RUB"}).format(value);
+}
+
 function showError(id, message) {
     const node = document.getElementById(id);
     if (node) {
@@ -31,4 +38,30 @@ function showError(id, message) {
 async function logout() {
     await api("/api/auth/logout", {method: "POST"});
     window.location.href = "/login.html";
+}
+
+function renderNav(active) {
+    const nav = document.getElementById("nav");
+    if (!nav) {
+        return;
+    }
+    const links = [
+        ["operations.html", "Операции"],
+        ["categories.html", "Категории"],
+        ["analytics.html", "Аналитика"],
+        ["profile.html", "Профиль"]
+    ];
+    let html = "";
+    for (let i = 0; i < links.length; i++) {
+        const href = links[i][0];
+        const title = links[i][1];
+        const cls = href === active ? "active" : "";
+        html += '<a class="' + cls + '" href="/' + href + '">' + title + "</a>";
+    }
+    html += '<a href="#" id="logout-link">Выйти</a>';
+    nav.innerHTML = html;
+    document.getElementById("logout-link").addEventListener("click", function (event) {
+        event.preventDefault();
+        logout();
+    });
 }
