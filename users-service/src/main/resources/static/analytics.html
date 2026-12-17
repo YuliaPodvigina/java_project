@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Аналитика</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+    <header class="top">
+        <h1>Аналитика и бюджет</h1>
+        <nav id="nav"></nav>
+    </header>
+
+    <div class="card">
+        <h2>Период</h2>
+        <div class="row">
+            <div>
+                <label for="from">С даты</label>
+                <input id="from" type="date">
+            </div>
+            <div>
+                <label for="to">По дату</label>
+                <input id="to" type="date">
+            </div>
+        </div>
+        <button id="stats-button" type="button">Посчитать</button>
+        <p class="error" id="stats-error"></p>
+        <div class="stats" id="stats"></div>
+        <h3>Расходы по категориям</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>Категория</th>
+                <th>Сумма</th>
+            </tr>
+            </thead>
+            <tbody id="category-stats"></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Бюджет на месяц</h2>
+        <form id="budget-form" class="row">
+            <div>
+                <label for="year">Год</label>
+                <input id="year" type="number" min="2000" max="2100" required>
+            </div>
+            <div>
+                <label for="month">Месяц</label>
+                <input id="month" type="number" min="1" max="12" required>
+            </div>
+            <div>
+                <label for="amount">Лимит расходов, ₽</label>
+                <input id="amount" type="number" min="0" step="0.01" required>
+            </div>
+        </form>
+        <button id="budget-button" type="button">Сохранить бюджет</button>
+        <p id="budget-status" class="muted"></p>
+        <p class="error" id="budget-error"></p>
+        <div class="stats" id="budget-stats"></div>
+    </div>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/analytics.js"></script>
+</body>
+</html>

@@ -16,7 +16,6 @@
         <module>users-service</module>
         <module>operations-service</module>
         <module>analytics-service</module>
-        <module>operations-service</module>
     </modules>
     <properties>
         <java.version>25</java.version>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Операции</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+    <header class="top">
+        <h1>Операции</h1>
+        <nav id="nav"></nav>
+    </header>
+
+    <div class="card">
+        <h2>Фильтры</h2>
+        <form id="filter-form" class="row">
+            <div>
+                <label for="filter-type">Тип</label>
+                <select id="filter-type">
+                    <option value="">Все</option>
+                    <option value="INCOME">Доход</option>
+                    <option value="EXPENSE">Расход</option>
+                </select>
+            </div>
+            <div>
+                <label for="filter-category">Категория</label>
+                <select id="filter-category"></select>
+            </div>
+            <div>
+                <label for="filter-from">С даты</label>
+                <input id="filter-from" type="date">
+            </div>
+            <div>
+                <label for="filter-to">По дату</label>
+                <input id="filter-to" type="date">
+            </div>
+        </form>
+        <button id="filter-button" type="button">Показать</button>
+    </div>
+
+    <div class="card">
+        <h2 id="form-title">Новая операция</h2>
+        <form id="operation-form">
+            <input type="hidden" id="operation-id">
+            <div class="row">
+                <div>
+                    <label for="amount">Сумма</label>
+                    <input id="amount" type="number" min="0.01" step="0.01" required>
+                </div>
+                <div>
+                    <label for="date">Дата</label>
+                    <input id="date" type="date" required>
+                </div>
+                <div>
+                    <label for="type">Тип</label>
+                    <select id="type">
+                        <option value="EXPENSE">Расход</option>
+                        <option value="INCOME">Доход</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="categoryId">Категория</label>
+                    <select id="categoryId"></select>
+                </div>
+            </div>
+            <label for="comment">Комментарий</label>
+            <input id="comment" maxlength="300">
+            <button type="submit">Сохранить</button>
+            <button type="button" class="secondary" id="reset-button">Сбросить</button>
+            <p class="error" id="error"></p>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Список</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Тип</th>
+                <th>Сумма</th>
+                <th>Категория</th>
+                <th>Комментарий</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody id="operations-table"></tbody>
+        </table>
+    </div>
+</div>
+<script src="/js/app.js"></script>
+<script src="/js/operations.js"></script>
+</body>
+</html>
