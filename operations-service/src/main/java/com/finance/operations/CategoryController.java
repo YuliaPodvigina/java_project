@@ -20,9 +20,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class CategoryController {
 
     private final CategoryRepository categoryRepository;
+    private final OperationRepository operationRepository;
 
-    public CategoryController(CategoryRepository categoryRepository) {
+    public CategoryController(CategoryRepository categoryRepository, OperationRepository operationRepository) {
         this.categoryRepository = categoryRepository;
+        this.operationRepository = operationRepository;
     }
 
     @GetMapping
@@ -63,6 +65,9 @@ public class CategoryController {
     public void delete(@RequestAttribute("userId") Long userId, @PathVariable Long id) {
         Category category = categoryRepository.findByIdAndUserId(id, userId)
                 .orElseThrow(() -> new NotFoundException("Категория не найдена"));
+        if (operationRepository.existsByUserIdAndCategoryId(userId, id)) {
+            throw new ConflictException("Сначала удалите операции в этой категории");
+        }
         categoryRepository.delete(category);
     }
 }
