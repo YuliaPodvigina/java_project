@@ -1,7 +1,7 @@
 function currentMonthRange() {
     const now = new Date();
-    const from = new Date(now.getFullYear(), now.getMonth(), 1);
-    const to = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    const from = new Date(Date.UTC(now.getFullYear(), now.getMonth(), 1));
+    const to = new Date(Date.UTC(now.getFullYear(), now.getMonth() + 1, 0));
     document.getElementById("from").valueAsDate = from;
     document.getElementById("to").valueAsDate = to;
     document.getElementById("year").value = now.getFullYear();

@@ -25,6 +25,10 @@ public class BudgetController {
             @RequestParam int year,
             @RequestParam int month
     ) {
+        if (month < 1 || month > 12) {
+            throw new IllegalArgumentException("Некорректный месяц");
+        }
+
         return analyticsService.getBudget(userId, year, month);
     }
 
@@ -42,6 +46,9 @@ public class BudgetController {
             @RequestParam int year,
             @RequestParam int month
     ) {
+        if (month < 1 || month > 12) {
+            throw new IllegalArgumentException("Некорректный месяц");
+        }
         return analyticsService.remaining(userId, year, month);
     }
 }

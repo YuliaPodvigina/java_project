@@ -18,8 +18,8 @@ public interface OperationRepository extends JpaRepository<Operation, Long> {
             WHERE o.userId = :userId
               AND (:type IS NULL OR o.type = :type)
               AND (:categoryId IS NULL OR o.categoryId = :categoryId)
-              AND (:fromDate IS NULL OR o.date >= :fromDate)
-              AND (:toDate IS NULL OR o.date <= :toDate)
+              AND (CAST(:fromDate AS LocalDate) IS NULL OR o.date >= :fromDate)
+              AND (CAST(:toDate AS LocalDate) IS NULL OR o.date <= :toDate)
             ORDER BY o.date DESC, o.id DESC
             """)
     List<Operation> findFiltered(
